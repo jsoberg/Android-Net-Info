@@ -21,7 +21,11 @@ internal fun Project.configureAndroidCommon() {
             }
         }
 
-        compileSdk = Versions.Android.Sdk.Compile
+        compileSdk {
+            version = release(Versions.Android.Sdk.Compile) {
+                minorApiLevel = Versions.Android.Sdk.CompileMinor
+            }
+        }
         defaultConfig.apply {
             minSdk = Versions.Android.Sdk.Min
             testInstrumentationRunner = TestRunners.androidJUnit

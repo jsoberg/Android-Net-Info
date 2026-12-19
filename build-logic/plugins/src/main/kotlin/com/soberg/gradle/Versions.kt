@@ -9,8 +9,9 @@ object Versions {
 
     object Android {
         object Sdk {
-            const val Min = 23
-            const val Compile = 36
+            const val Min = 24
+            const val Compile = 37
+            const val CompileMinor = 2
             const val Target = 36
         }
     }
@@ -25,6 +26,6 @@ object Versions {
     // See https://kotlinlang.org/docs/gradle-compiler-options.html#types-for-compiler-options
     object Kotlin {
         val jvmTarget = JvmTarget.JVM_21
-        val languageVersion = KotlinVersion.KOTLIN_2_2
+        val languageVersion = KotlinVersion.KOTLIN_2_3
     }
 }
