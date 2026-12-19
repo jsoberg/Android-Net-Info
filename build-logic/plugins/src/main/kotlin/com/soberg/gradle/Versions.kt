@@ -17,7 +17,7 @@ object Versions {
     }
 
     object Java {
-        val sourceCompatibility = JavaVersion.VERSION_21
+        val sourceCompatibility = JavaVersion.VERSION_25
         val targetCompatibility = sourceCompatibility
         val toolchainVersion: JavaLanguageVersion =
             JavaLanguageVersion.of(sourceCompatibility.toString())
@@ -25,7 +25,7 @@ object Versions {
 
     // See https://kotlinlang.org/docs/gradle-compiler-options.html#types-for-compiler-options
     object Kotlin {
-        val jvmTarget = JvmTarget.JVM_21
-        val languageVersion = KotlinVersion.KOTLIN_2_3
+        val jvmTarget = JvmTarget.JVM_25
+        val languageVersion = KotlinVersion.KOTLIN_2_5
     }
 }
