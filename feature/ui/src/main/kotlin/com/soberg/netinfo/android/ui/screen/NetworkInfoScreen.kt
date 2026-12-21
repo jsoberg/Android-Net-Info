@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import com.soberg.netinfo.android.infra.compose.ext.event.CollectComposableEventFlow
 import com.soberg.netinfo.android.ui.core.preview.A11yPreview
 import com.soberg.netinfo.android.ui.core.preview.ThemedPreview
+import com.soberg.netinfo.android.ui.screen.NetworkInfoViewModel.Action
 import com.soberg.netinfo.android.ui.screen.NetworkInfoViewModel.Event
 import com.soberg.netinfo.android.ui.screen.loading.NetworkInfoLoading
 import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState
@@ -19,17 +20,14 @@ private const val Tag = "NetworkInfoScreen"
 fun NetworkInfoScreen(
     viewModel: NetworkInfoViewModel,
 ) {
-    viewModel.eventFlow.CollectComposableEventFlow { event ->
+    viewModel.container.refCountSideEffectFlow.CollectComposableEventFlow { event ->
         handleEvent(event)
     }
 
-    val state by viewModel.stateFlow.collectAsState()
+    val state by viewModel.container.externalRefCountStateFlow.collectAsState()
     NetworkInfoScreen(
         state = state,
-        onRefreshStarted = viewModel::pullToRefresh,
-        onCopyLanIpClicked = viewModel::copyLanIpAddress,
-        onCopyWanIpClicked = viewModel::copyWanIpAddress,
-        onLocationClicked = viewModel::launchMapsAtLocation,
+        onAction = viewModel::onAction,
     )
 }
 
@@ -48,10 +46,7 @@ private fun handleEvent(event: Event) {
 @Composable
 private fun NetworkInfoScreen(
     state: NetworkInfoViewState,
-    onRefreshStarted: () -> Unit,
-    onCopyLanIpClicked: () -> Unit,
-    onCopyWanIpClicked: () -> Unit,
-    onLocationClicked: () -> Unit,
+    onAction: (Action) -> Unit,
 ) {
     when (state) {
         is NetworkInfoViewState.NoConnectionsFound,
@@ -64,10 +59,7 @@ private fun NetworkInfoScreen(
         is NetworkInfoViewState.Ready -> {
             NetworkInfoList(
                 state = state,
-                onRefreshStarted = onRefreshStarted,
-                onCopyLanIpClicked = onCopyLanIpClicked,
-                onCopyWanIpClicked = onCopyWanIpClicked,
-                onLocationClicked = onLocationClicked,
+                onAction = onAction,
             )
         }
     }
@@ -88,9 +80,6 @@ private fun NetworkInfoScreenPreview() = ThemedPreview {
                 locationText = "New York NY, US"
             ),
         ),
-        onRefreshStarted = { },
-        onCopyLanIpClicked = { },
-        onCopyWanIpClicked = { },
-        onLocationClicked = { },
+        onAction = { },
     )
 }

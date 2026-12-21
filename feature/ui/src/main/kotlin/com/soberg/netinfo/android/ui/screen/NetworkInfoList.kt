@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.soberg.netinfo.android.ui.core.pulltorefresh.PullToRefreshContainer
+import com.soberg.netinfo.android.ui.screen.NetworkInfoViewModel.Action
 import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState
 import com.soberg.netinfo.android.ui.screen.state.toDrawableResId
 import com.soberg.netinfo.android.ui.screen.state.toTextStringResId
@@ -17,14 +18,11 @@ import com.soberg.netinfo.feature.resources.strings.R as StringsR
 @Composable
 internal fun NetworkInfoList(
     state: NetworkInfoViewState.Ready,
-    onRefreshStarted: () -> Unit,
-    onCopyLanIpClicked: () -> Unit,
-    onCopyWanIpClicked: () -> Unit,
-    onLocationClicked: () -> Unit,
+    onAction: (Action) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     PullToRefreshContainer(
-        onRefreshStarted = onRefreshStarted,
+        onRefreshStarted = { onAction(Action.PullToRefresh) },
         modifier = modifier,
     ) {
         LazyColumn(
@@ -34,13 +32,12 @@ internal fun NetworkInfoList(
                 is NetworkInfoViewState.Ready.Lan.Connected -> {
                     connectedLanListItems(
                         state = lanState,
-                        onCopyLanIpClicked = onCopyLanIpClicked,
+                        onAction = onAction,
                     )
 
                     wanListItems(
                         state = state.wan,
-                        onCopyWanIpClicked = onCopyWanIpClicked,
-                        onLocationClicked = onLocationClicked,
+                        onAction = onAction,
                     )
                 }
 
@@ -54,7 +51,7 @@ internal fun NetworkInfoList(
 
 private fun LazyListScope.connectedLanListItems(
     state: NetworkInfoViewState.Ready.Lan.Connected,
-    onCopyLanIpClicked: () -> Unit,
+    onAction: (Action) -> Unit,
 ) {
     item {
         NetworkListItem(
@@ -87,30 +84,28 @@ private fun LazyListScope.connectedLanListItems(
     item {
         NetworkListItem(
             modifier = Modifier
-                .clickable(onClick = onCopyLanIpClicked),
+                .clickable { onAction(Action.CopyLanIpAddress) },
             titleText = stringResource(StringsR.string.local_ip_content_header),
             contentText = state.ipAddress,
-            iconDrawableRes = com.soberg.netinfo.feature.resources.drawables.R.drawable.ic_content_copy,
+            iconDrawableRes = DrawablesR.drawable.ic_content_copy,
         )
     }
 }
 
 private fun LazyListScope.wanListItems(
     state: NetworkInfoViewState.Ready.Wan,
-    onCopyWanIpClicked: () -> Unit,
-    onLocationClicked: () -> Unit,
+    onAction: (Action) -> Unit,
 ) {
     when (state) {
         is NetworkInfoViewState.Ready.Wan.Connected -> {
             connectedWanListItems(
                 state = state,
-                onCopyWanIpClicked = onCopyWanIpClicked,
-                onLocationClicked = onLocationClicked,
+                onAction = onAction,
             )
         }
 
         is NetworkInfoViewState.Ready.Wan.CannotConnect
-        -> {
+            -> {
             // TODO: Show can't connect content
         }
     }
@@ -118,13 +113,12 @@ private fun LazyListScope.wanListItems(
 
 private fun LazyListScope.connectedWanListItems(
     state: NetworkInfoViewState.Ready.Wan.Connected,
-    onCopyWanIpClicked: () -> Unit,
-    onLocationClicked: () -> Unit,
+    onAction: (Action) -> Unit,
 ) {
     item {
         NetworkListItem(
             modifier = Modifier
-                .clickable(onClick = onCopyWanIpClicked),
+                .clickable { onAction(Action.CopyWanIpAddress) },
             titleText = stringResource(StringsR.string.external_ip_content_header),
             contentText = state.ipAddress,
             iconDrawableRes = DrawablesR.drawable.ic_content_copy,
@@ -135,7 +129,7 @@ private fun LazyListScope.connectedWanListItems(
         item {
             NetworkListItem(
                 modifier = Modifier
-                    .clickable(onClick = onLocationClicked),
+                    .clickable { onAction(Action.LaunchMapsAtLocation) },
                 titleText = stringResource(StringsR.string.ip_geolocation_content_header),
                 contentText = locationText,
                 iconDrawableRes = DrawablesR.drawable.ic_my_location,
