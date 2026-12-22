@@ -3,6 +3,7 @@ package com.soberg.netinfo.data.ipconfig.model
 import assertk.assertThat
 import assertk.assertions.hasMessage
 import assertk.assertions.isEqualTo
+import assertk.assertions.isNull
 import assertk.assertions.isTrue
 import com.soberg.netinfo.base.type.geodetic.Country
 import com.soberg.netinfo.base.type.geodetic.GeodeticInformation
@@ -11,6 +12,7 @@ import com.soberg.netinfo.base.type.geodetic.Region
 import com.soberg.netinfo.base.type.geodetic.ZipCode
 import com.soberg.netinfo.base.type.network.IpAddress
 import com.soberg.netinfo.domain.wan.model.WanInfo
+import com.soberg.netinfo.domain.wan.model.WanIspInfo
 import org.junit.jupiter.api.Test
 
 internal class WanInfoNetworkModelConversionsTest {
@@ -97,5 +99,60 @@ internal class WanInfoNetworkModelConversionsTest {
         assertThat(result.isFailure).isTrue()
         assertThat(result.exceptionOrNull()!!)
             .hasMessage("IP address must be present")
+    }
+
+    @Test
+    fun `include ISP info when both ASN and organization present`() {
+        val result = WanInfoNetworkModelTestFixtures.get(
+            ip = "10.9.8.7",
+            asn = "AS3737",
+            asnOrg = "PenTeleData Inc.",
+        ).toDomain()
+        assertThat(result.getOrThrow().ispInfo)
+            .isEqualTo(WanIspInfo(asn = "AS3737", organization = "PenTeleData Inc."))
+    }
+
+    @Test
+    fun `include ISP info when only ASN present`() {
+        val result = WanInfoNetworkModelTestFixtures.get(
+            ip = "10.9.8.7",
+            asn = "AS3737",
+            asnOrg = null,
+        ).toDomain()
+        assertThat(result.getOrThrow().ispInfo)
+            .isEqualTo(WanIspInfo(asn = "AS3737", organization = null))
+    }
+
+    @Test
+    fun `include ISP info when only organization present`() {
+        val result = WanInfoNetworkModelTestFixtures.get(
+            ip = "10.9.8.7",
+            asn = null,
+            asnOrg = "PenTeleData Inc.",
+        ).toDomain()
+        assertThat(result.getOrThrow().ispInfo)
+            .isEqualTo(WanIspInfo(asn = null, organization = "PenTeleData Inc."))
+    }
+
+    @Test
+    fun `omit ISP info when both ASN and organization missing`() {
+        val result = WanInfoNetworkModelTestFixtures.get(
+            ip = "10.9.8.7",
+            asn = null,
+            asnOrg = null,
+        ).toDomain()
+        assertThat(result.isSuccess).isTrue()
+        assertThat(result.getOrThrow().ispInfo).isNull()
+    }
+
+    @Test
+    fun `omit ISP info when ASN and organization are blank`() {
+        val result = WanInfoNetworkModelTestFixtures.get(
+            ip = "10.9.8.7",
+            asn = "   ",
+            asnOrg = "",
+        ).toDomain()
+        assertThat(result.isSuccess).isTrue()
+        assertThat(result.getOrThrow().ispInfo).isNull()
     }
 }

@@ -8,6 +8,9 @@
     <string name="local_ip_content_header">Local IP Address</string>
     <string name="external_ip_content_header">External IP Address</string>
     <string name="ip_geolocation_content_header">IP Geolocation</string>
+    <string name="interface_name_content_header">Active Interface Name</string>
+    <string name="dns_servers_content_header">DNS Servers</string>
+    <string name="isp_asn_content_header">ISP / ASN</string>
 
     <string name="connection_type_no_connection">No Connection</string>
     <string name="connection_type_cellular">Cellular</string>

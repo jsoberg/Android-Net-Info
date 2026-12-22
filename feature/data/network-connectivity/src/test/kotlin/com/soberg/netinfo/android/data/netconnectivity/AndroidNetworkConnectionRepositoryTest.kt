@@ -14,6 +14,7 @@ import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import com.soberg.netinfo.android.data.netconnectivity.local.FindLocalIpAddressUseCase
+import com.soberg.netinfo.base.type.network.IpAddress
 import com.soberg.netinfo.base.type.network.NetworkInterface.Properties.Internet
 import com.soberg.netinfo.base.type.network.NetworkInterface.Properties.VPN
 import com.soberg.netinfo.base.type.network.NetworkInterface.Type.Cellular
@@ -29,6 +30,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowNetworkCapabilities
+import java.net.InetAddress
 
 @RunWith(RobolectricTestRunner::class)
 internal class AndroidNetworkConnectionRepositoryTest {
@@ -160,6 +162,21 @@ internal class AndroidNetworkConnectionRepositoryTest {
     }
 
     @Test
+    fun `emit DNS servers from active network link properties`() = runTest {
+        mockActiveNetwork(dnsServers = listOf("8.8.8.8", "1.1.1.1"))
+        connectionRepository.activeConnectionStateFlow.test {
+            val first = awaitItem() as State.Connected
+            assertThat(first.netInterface.dnsServers)
+                .containsExactly(IpAddress("8.8.8.8"), IpAddress("1.1.1.1"))
+
+            mockActiveNetwork(dnsServers = emptyList())
+            callback.onLinkPropertiesChanged(mockk(), mockk())
+            val second = awaitItem() as State.Connected
+            assertThat(second.netInterface.dnsServers).isEmpty()
+        }
+    }
+
+    @Test
     fun `emit network changes from active network for onLost`() = runTest {
         mockActiveNetwork(transportTypes = listOf(NetworkCapabilities.TRANSPORT_WIFI))
         connectionRepository.activeConnectionStateFlow.test {
@@ -212,6 +229,7 @@ internal class AndroidNetworkConnectionRepositoryTest {
         interfaceName: String? = "wlan0",
         transportTypes: List<Int> = listOf(NetworkCapabilities.TRANSPORT_WIFI),
         capabilities: List<Int> = listOf(NET_CAPABILITY_INTERNET),
+        dnsServers: List<String> = emptyList(),
     ) {
         val shadowCapabilities = ShadowNetworkCapabilities.newInstance()
         transportTypes.forEach { transport ->
@@ -223,7 +241,10 @@ internal class AndroidNetworkConnectionRepositoryTest {
 
         shadowOf(connectivityManager).setLinkProperties(
             connectivityManager.activeNetwork,
-            LinkProperties().apply { setInterfaceName(interfaceName) }
+            LinkProperties().apply {
+                setInterfaceName(interfaceName)
+                setDnsServers(dnsServers.map { InetAddress.getByName(it) })
+            }
         )
         shadowOf(connectivityManager).setNetworkCapabilities(
             connectivityManager.activeNetwork, shadowCapabilities

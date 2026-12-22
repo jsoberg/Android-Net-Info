@@ -24,6 +24,8 @@ sealed interface NetworkInfoViewState {
 
             data class Connected(
                 val ipAddress: String,
+                val interfaceName: String?,
+                val dnsServers: List<String>,
                 override val type: ConnectionType,
                 val isConnectedToVpn: Boolean,
             ) : Lan
@@ -43,6 +45,7 @@ sealed interface NetworkInfoViewState {
             data class Connected(
                 val ipAddress: String,
                 val locationText: String?,
+                val ispAsnText: String?,
             ) : Wan
         }
     }

@@ -4,6 +4,8 @@ internal object WanInfoNetworkModelTestFixtures {
 
     fun get(
         ip: String? = "192.168.0.1",
+        asn: String? = null,
+        asnOrg: String? = null,
         country: String? = "United States",
         countryIso: String? = "US",
         regionName: String? = "California",
@@ -14,6 +16,8 @@ internal object WanInfoNetworkModelTestFixtures {
         longitude: Double? = -122.4194,
     ) = WanInfoNetworkModel(
         ip = ip,
+        asn = asn,
+        asnOrg = asnOrg,
         country = country,
         countryIso = countryIso,
         regionName = regionName,

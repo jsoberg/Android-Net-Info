@@ -13,6 +13,7 @@ import com.soberg.netinfo.domain.lan.NetworkConnectionRepository
 import com.soberg.netinfo.domain.wan.WanInfoRepository
 import com.soberg.netinfo.domain.wan.WanInfoRepository.Result
 import com.soberg.netinfo.domain.wan.model.WanInfo
+import com.soberg.netinfo.domain.wan.model.WanIspInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
@@ -54,6 +55,8 @@ class NetworkInfoViewModel @Inject internal constructor(
             null -> NetworkInfoViewState.Ready.Lan.Unknown
             else -> NetworkInfoViewState.Ready.Lan.Connected(
                 ipAddress = ip.value,
+                interfaceName = netInterface.name,
+                dnsServers = netInterface.dnsServers.map { it.value },
                 type = netInterface.type.toViewState(),
                 isConnectedToVpn = netInterface.isConnectedToVpn,
             )
@@ -65,11 +68,22 @@ class NetworkInfoViewModel @Inject internal constructor(
             is InternalState.Wan.Connected -> NetworkInfoViewState.Ready.Wan.Connected(
                 ipAddress = wan.wanInfo.ip.value,
                 locationText = wan.wanInfo.ispGeoInfo?.locationDisplayText(),
+                ispAsnText = wan.wanInfo.ispInfo?.ispAsnDisplayText(),
             )
         }
 
     private fun GeodeticInformation.locationDisplayText(): String =
         "$cityName ${region.code}, ${country.iso}"
+
+    private fun WanIspInfo.ispAsnDisplayText(): String? {
+        val organization = organization?.takeIf { it.isNotBlank() }
+        val asn = asn?.takeIf { it.isNotBlank() }
+        return when {
+            organization != null && asn != null -> "$organization ($asn)"
+            organization != null -> organization
+            else -> asn
+        }
+    }
 
     private fun observeActiveConnection() = intent {
         connectionRepository.activeConnectionStateFlow.collect { state ->

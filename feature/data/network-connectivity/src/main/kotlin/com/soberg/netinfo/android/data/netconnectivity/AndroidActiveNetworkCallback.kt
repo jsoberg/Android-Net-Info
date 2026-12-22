@@ -12,6 +12,7 @@ import android.net.NetworkCapabilities.TRANSPORT_VPN
 import android.net.NetworkCapabilities.TRANSPORT_WIFI
 import com.soberg.netinfo.android.data.netconnectivity.local.FindLocalIpAddressUseCase
 import com.soberg.netinfo.base.logging.Logger
+import com.soberg.netinfo.base.type.network.IpAddress
 import com.soberg.netinfo.base.type.network.NetworkInterface
 import com.soberg.netinfo.domain.lan.NetworkConnectionRepository
 import kotlinx.coroutines.channels.ProducerScope
@@ -60,10 +61,15 @@ internal class AndroidActiveNetworkCallback(
             val linkProperties = connectivityManager.getLinkProperties(activeNetwork)
 
             val interfaceName = linkProperties?.interfaceName
+            val dnsServers = linkProperties?.dnsServers
+                ?.mapNotNull { it.hostAddress }
+                ?.map(::IpAddress)
+                ?: emptyList()
             Logger.debug(Tag, "Active network update to $interfaceName, type $type")
             val netInterface = NetworkInterface(
                 name = interfaceName,
                 ipAddress = interfaceName?.let(findLocalIpAddress::invoke),
+                dnsServers = dnsServers,
                 type = type,
                 properties = capabilities?.let(::buildPropertiesList) ?: emptyList()
             )

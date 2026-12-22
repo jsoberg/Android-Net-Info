@@ -9,6 +9,12 @@ internal data class WanInfoNetworkModel(
     @SerialName("ip")
     val ip: String? = null,
 
+    // ISP / ASN information
+    @SerialName("asn")
+    val asn: String? = null,
+    @SerialName("asn_org")
+    val asnOrg: String? = null,
+
     // Location information
     @SerialName("country")
     val country: String? = null,

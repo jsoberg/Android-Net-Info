@@ -37,6 +37,7 @@ internal fun NetworkInfoList(
 
                     wanListItems(
                         state = state.wan,
+                        dnsServers = lanState.dnsServers,
                         onAction = onAction,
                     )
                 }
@@ -59,6 +60,16 @@ private fun LazyListScope.connectedLanListItems(
             contentText = stringResource(state.type.toTextStringResId()),
             iconDrawableRes = state.type.toDrawableResId(),
         )
+    }
+
+    state.interfaceName?.takeIf { it.isNotBlank() }?.let { interfaceName ->
+        item {
+            NetworkListItem(
+                titleText = stringResource(StringsR.string.interface_name_content_header),
+                contentText = interfaceName,
+                iconDrawableRes = DrawablesR.drawable.ic_settings_ethernet,
+            )
+        }
     }
 
     val connectedToVpnContentTextRes = if (state.isConnectedToVpn) {
@@ -94,12 +105,14 @@ private fun LazyListScope.connectedLanListItems(
 
 private fun LazyListScope.wanListItems(
     state: NetworkInfoViewState.Ready.Wan,
+    dnsServers: List<String>,
     onAction: (Action) -> Unit,
 ) {
     when (state) {
         is NetworkInfoViewState.Ready.Wan.Connected -> {
             connectedWanListItems(
                 state = state,
+                dnsServers = dnsServers,
                 onAction = onAction,
             )
         }
@@ -113,6 +126,7 @@ private fun LazyListScope.wanListItems(
 
 private fun LazyListScope.connectedWanListItems(
     state: NetworkInfoViewState.Ready.Wan.Connected,
+    dnsServers: List<String>,
     onAction: (Action) -> Unit,
 ) {
     item {
@@ -125,6 +139,16 @@ private fun LazyListScope.connectedWanListItems(
         )
     }
 
+    if (dnsServers.isNotEmpty()) {
+        item {
+            NetworkListItem(
+                titleText = stringResource(StringsR.string.dns_servers_content_header),
+                contentText = dnsServers.joinToString(", "),
+                iconDrawableRes = DrawablesR.drawable.ic_dns,
+            )
+        }
+    }
+
     state.locationText?.let { locationText ->
         item {
             NetworkListItem(
@@ -133,6 +157,16 @@ private fun LazyListScope.connectedWanListItems(
                 titleText = stringResource(StringsR.string.ip_geolocation_content_header),
                 contentText = locationText,
                 iconDrawableRes = DrawablesR.drawable.ic_my_location,
+            )
+        }
+    }
+
+    state.ispAsnText?.let { ispAsnText ->
+        item {
+            NetworkListItem(
+                titleText = stringResource(StringsR.string.isp_asn_content_header),
+                contentText = ispAsnText,
+                iconDrawableRes = DrawablesR.drawable.ic_business,
             )
         }
     }

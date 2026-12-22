@@ -72,12 +72,15 @@ private fun NetworkInfoScreenPreview() = ThemedPreview {
         state = NetworkInfoViewState.Ready(
             lan = NetworkInfoViewState.Ready.Lan.Connected(
                 ipAddress = "192.168.0.1",
+                interfaceName = "wlan0",
+                dnsServers = listOf("8.8.8.8", "1.1.1.1"),
                 type = NetworkInfoViewState.Ready.Lan.ConnectionType.Cellular,
                 isConnectedToVpn = true,
             ),
             wan = NetworkInfoViewState.Ready.Wan.Connected(
                 ipAddress = "109.123.654.321",
-                locationText = "New York NY, US"
+                locationText = "New York NY, US",
+                ispAsnText = "PenTeleData Inc. (AS3737)",
             ),
         ),
         onAction = { },

@@ -12,6 +12,7 @@ import com.soberg.netinfo.base.type.network.IpAddress
 import com.soberg.netinfo.data.ipconfig.IpConfigWanInfoRepository.HttpQuery
 import com.soberg.netinfo.domain.model.WanInfoTestFixtures
 import com.soberg.netinfo.domain.wan.WanInfoRepository
+import com.soberg.netinfo.domain.wan.model.WanIspInfo
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.get
@@ -112,6 +113,30 @@ internal class IpConfigWanInfoRepositoryTest {
                         longitude = -74.7597,
                     )
                 ),
+            )
+        )
+    }
+
+    @Test
+    fun `successfully parse wan info for 200 with asn and asn_org`() = runTest(ioDispatcher) {
+        val repo = create(
+            bodyContent = """
+                {
+                    "ip": "127.0.0.1",
+                    "asn": "AS3737",
+                    "asn_org": "PenTeleData Inc."
+                }
+            """.trimIndent(),
+            statusCode = HttpStatusCode.OK,
+        )
+        val result = repo.loadWanInfo()
+        assertThat(result).isInstanceOf(WanInfoRepository.Result.Success::class.java)
+        val success = result as WanInfoRepository.Result.Success
+        assertThat(success.wanInfo).isEqualTo(
+            WanInfoTestFixtures.get(
+                ip = IpAddress("127.0.0.1"),
+                ispGeoInfo = null,
+                ispInfo = WanIspInfo(asn = "AS3737", organization = "PenTeleData Inc."),
             )
         )
     }

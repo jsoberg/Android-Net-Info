@@ -7,6 +7,7 @@ import com.soberg.netinfo.base.type.network.NetworkInterfaceTestFixtures
 import com.soberg.netinfo.domain.lan.NetworkConnectionRepository
 import com.soberg.netinfo.domain.model.WanInfoTestFixtures
 import com.soberg.netinfo.domain.wan.WanInfoRepository
+import com.soberg.netinfo.domain.wan.model.WanIspInfo
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -41,12 +42,15 @@ internal class NetworkInfoViewModelTest {
                 NetworkInfoViewState.Ready(
                     lan = NetworkInfoViewState.Ready.Lan.Connected(
                         ipAddress = "192.168.0.2",
+                        interfaceName = "eth0",
+                        dnsServers = listOf("8.8.8.8"),
                         type = NetworkInfoViewState.Ready.Lan.ConnectionType.Ethernet,
                         isConnectedToVpn = false,
                     ),
                     wan = NetworkInfoViewState.Ready.Wan.Connected(
                         ipAddress = "192.168.1.1",
                         locationText = "Topeka KS, US",
+                        ispAsnText = null,
                     ),
                 )
             )
@@ -85,6 +89,8 @@ internal class NetworkInfoViewModelTest {
                 NetworkInfoViewState.Ready(
                     lan = NetworkInfoViewState.Ready.Lan.Connected(
                         ipAddress = "192.168.0.2",
+                        interfaceName = "eth0",
+                        dnsServers = listOf("8.8.8.8"),
                         type = NetworkInfoViewState.Ready.Lan.ConnectionType.Ethernet,
                         isConnectedToVpn = false,
                     ),
@@ -96,6 +102,63 @@ internal class NetworkInfoViewModelTest {
             expectExternalState(NetworkInfoViewState.NoConnectionsFound)
             containerHost.onAction(NetworkInfoViewModel.Action.CopyLanIpAddress)
             expectNoItems()
+
+            cancelAndIgnoreRemainingItems()
+        }
+    }
+
+    @Test
+    fun `format ISP and ASN together when both present`() = testWanIspAsn(
+        ispInfo = WanIspInfo(asn = "AS3737", organization = "PenTeleData Inc."),
+        expectedText = "PenTeleData Inc. (AS3737)",
+    )
+
+    @Test
+    fun `format only ASN when organization missing`() = testWanIspAsn(
+        ispInfo = WanIspInfo(asn = "AS3737", organization = null),
+        expectedText = "AS3737",
+    )
+
+    @Test
+    fun `format only organization when ASN missing`() = testWanIspAsn(
+        ispInfo = WanIspInfo(asn = null, organization = "PenTeleData Inc."),
+        expectedText = "PenTeleData Inc.",
+    )
+
+    @Test
+    fun `omit ISP and ASN text when isp info missing`() = testWanIspAsn(
+        ispInfo = null,
+        expectedText = null,
+    )
+
+    private fun testWanIspAsn(ispInfo: WanIspInfo?, expectedText: String?) = runTest {
+        val wanInfo = WanInfoTestFixtures.get(ispInfo = ispInfo)
+        coEvery { wanInfoRepository.loadWanInfo() } returns WanInfoRepository.Result.Success(wanInfo)
+
+        createViewModel().testWithExternalState(this) {
+            runOnCreate()
+            connectionFlow.emit(
+                NetworkConnectionRepository.State.Connected(
+                    NetworkInterfaceTestFixtures.get()
+                )
+            )
+
+            expectExternalState(
+                NetworkInfoViewState.Ready(
+                    lan = NetworkInfoViewState.Ready.Lan.Connected(
+                        ipAddress = "192.168.0.2",
+                        interfaceName = "eth0",
+                        dnsServers = listOf("8.8.8.8"),
+                        type = NetworkInfoViewState.Ready.Lan.ConnectionType.Ethernet,
+                        isConnectedToVpn = false,
+                    ),
+                    wan = NetworkInfoViewState.Ready.Wan.Connected(
+                        ipAddress = "192.168.1.1",
+                        locationText = "Topeka KS, US",
+                        ispAsnText = expectedText,
+                    ),
+                )
+            )
 
             cancelAndIgnoreRemainingItems()
         }
