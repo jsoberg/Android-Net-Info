@@ -6,7 +6,7 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.feature.domain)
+    implementation(projects.feature.networkInfo.domain)
     implementation(projects.feature.resources.drawables)
     implementation(projects.feature.resources.lottie)
     implementation(projects.feature.resources.strings)
@@ -23,7 +23,7 @@ dependencies {
     testImplementation(libs.bundles.unitTest)
     testImplementation(libs.test.kotlin.coroutines)
     testImplementation(libs.orbit.test)
-    testImplementation(testFixtures(projects.feature.domain))
+    testImplementation(testFixtures(projects.feature.networkInfo.domain))
 }
 
 android {

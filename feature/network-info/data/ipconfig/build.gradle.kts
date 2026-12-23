@@ -5,7 +5,7 @@ plugins {
 }
 
 dependencies {
-    api(projects.feature.domain)
+    api(projects.feature.networkInfo.domain)
     implementation(projects.base.annotations)
     implementation(projects.base.logging)
 
@@ -19,5 +19,5 @@ dependencies {
     testImplementation(libs.test.kotlin.coroutines)
     testImplementation(libs.test.ktor.mock)
 
-    testImplementation(testFixtures(projects.feature.domain))
+    testImplementation(testFixtures(projects.feature.networkInfo.domain))
 }

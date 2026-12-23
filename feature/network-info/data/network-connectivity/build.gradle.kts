@@ -9,7 +9,7 @@ android {
 }
 
 dependencies {
-    api(projects.feature.domain)
+    api(projects.feature.networkInfo.domain)
     implementation(projects.base.annotations)
     implementation(projects.base.logging)
 

@@ -18,10 +18,10 @@ android {
 dependencies {
     implementation(projects.base.annotations)
     implementation(projects.base.logging)
-    implementation(projects.feature.data.ipconfig)
-    implementation(projects.feature.data.networkConnectivity)
-    implementation(projects.feature.domain)
-    implementation(projects.feature.ui)
+    implementation(projects.feature.networkInfo.data.ipconfig)
+    implementation(projects.feature.networkInfo.data.networkConnectivity)
+    implementation(projects.feature.networkInfo.domain)
+    implementation(projects.feature.networkInfo.ui)
 
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlin.coroutines)
