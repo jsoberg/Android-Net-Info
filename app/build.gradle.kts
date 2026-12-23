@@ -22,6 +22,8 @@ dependencies {
     implementation(projects.feature.networkInfo.data.networkConnectivity)
     implementation(projects.feature.networkInfo.domain)
     implementation(projects.feature.networkInfo.ui)
+    implementation(projects.infra.composeExt)
+    implementation(projects.shared.ui)
 
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlin.coroutines)

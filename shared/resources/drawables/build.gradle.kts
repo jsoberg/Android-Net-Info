@@ -3,5 +3,5 @@ plugins {
 }
 
 android {
-    namespace = "com.soberg.netinfo.feature.resources.drawables"
+    namespace = "com.soberg.netinfo.shared.resources.drawables"
 }

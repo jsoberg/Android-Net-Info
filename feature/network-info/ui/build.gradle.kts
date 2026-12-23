@@ -7,11 +7,12 @@ plugins {
 
 dependencies {
     implementation(projects.feature.networkInfo.domain)
-    implementation(projects.feature.resources.drawables)
-    implementation(projects.feature.resources.lottie)
-    implementation(projects.feature.resources.strings)
     implementation(projects.infra.androidServices)
     implementation(projects.infra.composeExt)
+    implementation(projects.shared.resources.drawables)
+    implementation(projects.shared.resources.lottie)
+    implementation(projects.shared.resources.strings)
+    implementation(projects.shared.ui)
 
     implementation(libs.bundles.compose.core)
     implementation(libs.lottie.compose)

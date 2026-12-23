@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.soberg.netinfo.android.ui.core.theme.AppTheme
+import com.soberg.netinfo.android.shared.ui.theme.AppTheme
 import com.soberg.netinfo.android.ui.screen.NetworkInfoScreen
 import dagger.hilt.android.AndroidEntryPoint
 

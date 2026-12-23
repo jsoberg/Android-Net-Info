@@ -1,5 +1,5 @@
 /** Exported from the [Material3 Theme Builder](https://m3.material.io/theme-builder#/custom). */
-package com.soberg.netinfo.android.ui.core.theme
+package com.soberg.netinfo.android.shared.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

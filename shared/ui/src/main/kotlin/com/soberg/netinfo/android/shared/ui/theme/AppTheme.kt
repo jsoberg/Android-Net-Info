@@ -1,4 +1,4 @@
-package com.soberg.netinfo.android.ui.core.theme
+package com.soberg.netinfo.android.shared.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

@@ -1,6 +1,5 @@
-package com.soberg.netinfo.android.ui.core.pulltorefresh
+package com.soberg.netinfo.android.shared.ui.content
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -15,7 +14,6 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PullToRefreshContainer(
     onRefreshStarted: () -> Unit,

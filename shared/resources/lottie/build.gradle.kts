@@ -3,5 +3,5 @@ plugins {
 }
 
 android {
-    namespace = "com.soberg.netinfo.feature.resources.strings"
+    namespace = "com.soberg.netinfo.shared.resources.lottie"
 }

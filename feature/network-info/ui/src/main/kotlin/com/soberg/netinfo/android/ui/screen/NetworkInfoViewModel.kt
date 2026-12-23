@@ -18,7 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
 import javax.inject.Inject
-import com.soberg.netinfo.feature.resources.strings.R as StringsR
+import com.soberg.netinfo.shared.resources.strings.R as StringsR
 
 @HiltViewModel
 class NetworkInfoViewModel @Inject internal constructor(

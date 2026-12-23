@@ -1,7 +1,6 @@
-package com.soberg.netinfo.android.ui.core
+package com.soberg.netinfo.android.shared.ui.content
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,14 +14,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import com.soberg.netinfo.android.ui.core.preview.A11yPreview
-import com.soberg.netinfo.android.ui.core.preview.ThemedPreview
-import com.soberg.netinfo.android.ui.core.text.Text
-import com.soberg.netinfo.android.ui.core.theme.Dimens
-import com.soberg.netinfo.android.ui.core.theme.TypographyToken
-import com.soberg.netinfo.feature.resources.drawables.R as DrawablesR
+import com.soberg.netinfo.android.infra.compose.ext.preview.A11yPreview
+import com.soberg.netinfo.android.shared.ui.preview.ThemedPreview
+import com.soberg.netinfo.android.shared.ui.text.Text
+import com.soberg.netinfo.android.shared.ui.theme.Dimens
+import com.soberg.netinfo.android.shared.ui.theme.TypographyToken
+import com.soberg.netinfo.shared.resources.drawables.R as DrawablesR
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun IconContentRow(
     modifier: Modifier = Modifier,

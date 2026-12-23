@@ -4,8 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.soberg.netinfo.android.ui.core.IconContentRow
-import com.soberg.netinfo.android.ui.core.theme.Dimens
+import com.soberg.netinfo.android.shared.ui.content.IconContentRow
+import com.soberg.netinfo.android.shared.ui.theme.Dimens
 
 @Composable
 internal fun NetworkListItem(

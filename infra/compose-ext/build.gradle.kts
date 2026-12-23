@@ -11,5 +11,6 @@ dependencies {
     implementation(libs.kotlin.stdlib)
 
     implementation(libs.compose.ui)
+    implementation(libs.compose.ui.tooling)
     implementation(libs.androidX.lifecycle.composeRuntime)
 }

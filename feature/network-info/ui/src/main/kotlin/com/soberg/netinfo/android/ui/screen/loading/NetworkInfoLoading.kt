@@ -20,9 +20,9 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.airbnb.lottie.compose.rememberLottieDynamicProperties
 import com.airbnb.lottie.compose.rememberLottieDynamicProperty
-import com.soberg.netinfo.android.ui.core.preview.A11yPreview
-import com.soberg.netinfo.android.ui.core.preview.ThemedPreview
-import com.soberg.netinfo.feature.resources.lottie.R as LottieR
+import com.soberg.netinfo.android.infra.compose.ext.preview.A11yPreview
+import com.soberg.netinfo.android.shared.ui.preview.ThemedPreview
+import com.soberg.netinfo.shared.resources.lottie.R as LottieR
 
 @Composable
 fun NetworkInfoLoading(

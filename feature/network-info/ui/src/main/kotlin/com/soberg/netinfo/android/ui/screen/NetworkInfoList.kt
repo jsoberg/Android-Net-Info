@@ -7,13 +7,13 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.soberg.netinfo.android.ui.core.pulltorefresh.PullToRefreshContainer
+import com.soberg.netinfo.android.shared.ui.content.PullToRefreshContainer
 import com.soberg.netinfo.android.ui.screen.NetworkInfoViewModel.Action
 import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState
 import com.soberg.netinfo.android.ui.screen.state.toDrawableResId
 import com.soberg.netinfo.android.ui.screen.state.toTextStringResId
-import com.soberg.netinfo.feature.resources.drawables.R as DrawablesR
-import com.soberg.netinfo.feature.resources.strings.R as StringsR
+import com.soberg.netinfo.shared.resources.drawables.R as DrawablesR
+import com.soberg.netinfo.shared.resources.strings.R as StringsR
 
 @Composable
 internal fun NetworkInfoList(

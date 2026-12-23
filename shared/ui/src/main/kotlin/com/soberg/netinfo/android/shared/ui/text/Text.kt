@@ -1,11 +1,11 @@
-package com.soberg.netinfo.android.ui.core.text
+package com.soberg.netinfo.android.shared.ui.text
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.soberg.netinfo.android.ui.core.theme.TypographyToken
+import com.soberg.netinfo.android.shared.ui.theme.TypographyToken
 
 object Text {
 

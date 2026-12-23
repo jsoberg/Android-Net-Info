@@ -17,10 +17,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.soberg.netinfo.android.ui.core.preview.A11yPreview
-import com.soberg.netinfo.android.ui.core.preview.ThemedPreview
-import com.soberg.netinfo.android.ui.core.text.Text
-import com.soberg.netinfo.android.ui.core.theme.Dimens
+import com.soberg.netinfo.android.infra.compose.ext.preview.A11yPreview
+import com.soberg.netinfo.android.shared.ui.preview.ThemedPreview
+import com.soberg.netinfo.android.shared.ui.text.Text
+import com.soberg.netinfo.android.shared.ui.theme.Dimens
 
 @Composable
 fun AppToolbar(

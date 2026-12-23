@@ -6,8 +6,8 @@ import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState.Ready.Lan
 import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState.Ready.Lan.ConnectionType.Ethernet
 import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState.Ready.Lan.ConnectionType.NoConnection
 import com.soberg.netinfo.android.ui.screen.state.NetworkInfoViewState.Ready.Lan.ConnectionType.Wifi
-import com.soberg.netinfo.feature.resources.drawables.R as DrawablesR
-import com.soberg.netinfo.feature.resources.strings.R as StringsR
+import com.soberg.netinfo.shared.resources.drawables.R as DrawablesR
+import com.soberg.netinfo.shared.resources.strings.R as StringsR
 
 @DrawableRes
 internal fun NetworkInfoViewState.Ready.Lan.ConnectionType.toDrawableResId(): Int =

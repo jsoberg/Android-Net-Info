@@ -1,4 +1,4 @@
-package com.soberg.netinfo.android.ui.core.theme
+package com.soberg.netinfo.android.shared.ui.theme
 
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
