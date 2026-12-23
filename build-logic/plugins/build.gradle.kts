@@ -25,6 +25,11 @@ gradlePlugin {
             implementationClass = "com.soberg.gradle.plugin.AndroidLibraryPlugin"
         }
 
+        register("local.android.test") {
+            id = "local.android.test"
+            implementationClass = "com.soberg.gradle.plugin.AndroidTestPlugin"
+        }
+
         register("local.junit.testable") {
             id = "local.junit.testable"
             implementationClass = "com.soberg.gradle.plugin.JunitTestablePlugin"
