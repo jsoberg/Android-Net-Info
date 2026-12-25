@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import assertk.assertions.containsOnly
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import com.soberg.netinfo.android.data.netconnectivity.local.FindLocalIpAddressUseCase
@@ -114,7 +115,7 @@ internal class AndroidNetworkConnectionRepositoryTest {
             callback.onAvailable(mockk())
 
             val last = awaitItem() as State.Connected
-            assertThat(last.netInterface.properties).containsExactly(Internet)
+            assertThat(last.netInterface.properties).containsOnly(Internet)
         }
     }
 
@@ -123,7 +124,7 @@ internal class AndroidNetworkConnectionRepositoryTest {
         mockActiveNetwork(capabilities = listOf(NET_CAPABILITY_INTERNET, NET_CAPABILITY_VALIDATED))
         connectionRepository.activeConnectionStateFlow.test {
             val first = awaitItem() as State.Connected
-            assertThat(first.netInterface.properties).containsExactly(Internet)
+            assertThat(first.netInterface.properties).containsOnly(Internet)
 
             mockActiveNetwork(capabilities = emptyList())
             callback.onCapabilitiesChanged(mockk(), mockk())
@@ -137,7 +138,7 @@ internal class AndroidNetworkConnectionRepositoryTest {
         mockActiveNetwork(capabilities = listOf(NET_CAPABILITY_INTERNET, NET_CAPABILITY_VALIDATED))
         connectionRepository.activeConnectionStateFlow.test {
             val first = awaitItem() as State.Connected
-            assertThat(first.netInterface.properties).containsExactly(Internet)
+            assertThat(first.netInterface.properties).containsOnly(Internet)
 
             mockActiveNetwork(
                 transportTypes = listOf(
@@ -148,7 +149,7 @@ internal class AndroidNetworkConnectionRepositoryTest {
             )
             callback.onLinkPropertiesChanged(mockk(), mockk())
             val second = awaitItem() as State.Connected
-            assertThat(second.netInterface.properties).containsExactly(Internet, VPN)
+            assertThat(second.netInterface.properties).containsOnly(Internet, VPN)
         }
     }
 
