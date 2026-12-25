@@ -11,7 +11,7 @@ internal class NetworkInterfaceTest {
     @Test
     fun `return true for isConnectedToVpn when VPN property present`() {
         val iface = NetworkInterfaceTestFixtures.get(
-            properties = listOf(Properties.VPN)
+            properties = setOf(Properties.VPN)
         )
         assertThat(iface.isConnectedToVpn).isTrue()
     }
@@ -19,7 +19,7 @@ internal class NetworkInterfaceTest {
     @Test
     fun `return false for isConnectedToVpn when VPN property not present`() {
         val iface = NetworkInterfaceTestFixtures.get(
-            properties = listOf(Properties.Internet)
+            properties = setOf(Properties.Internet)
         )
         assertThat(iface.isConnectedToVpn).isFalse()
     }
@@ -27,7 +27,7 @@ internal class NetworkInterfaceTest {
     @Test
     fun `return true for canConnectToInternet when Internet property present`() {
         val iface = NetworkInterfaceTestFixtures.get(
-            properties = listOf(Properties.Internet)
+            properties = setOf(Properties.Internet)
         )
         assertThat(iface.canConnectToInternet).isTrue()
     }
@@ -35,7 +35,7 @@ internal class NetworkInterfaceTest {
     @Test
     fun `return false for canConnectToInternet when Internet property not present`() {
         val iface = NetworkInterfaceTestFixtures.get(
-            properties = listOf(Properties.VPN)
+            properties = setOf(Properties.VPN)
         )
         assertThat(iface.canConnectToInternet).isFalse()
     }

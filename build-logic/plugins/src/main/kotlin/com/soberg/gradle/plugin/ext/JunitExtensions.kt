@@ -5,9 +5,9 @@ import org.gradle.kotlin.dsl.dependencies
 
 fun Project.configureJunitJupiter() {
     dependencies {
-        val bom = platform(libs.findLibrary("test-junitJupiter-bom").get())
+        val bom = platform(libs.findLibrary("test-junit-jupiter-bom").get())
         testImplementation(bom)
-        testImplementation(libs.findLibrary("test-junitJupiter").get())
-        testRuntimeOnly(libs.findLibrary("test-junitJupiter-launcher").get())
+        testImplementation(libs.findLibrary("test-junit-jupiter").get())
+        testRuntimeOnly(libs.findLibrary("test-junit-jupiter-launcher").get())
     }
 }

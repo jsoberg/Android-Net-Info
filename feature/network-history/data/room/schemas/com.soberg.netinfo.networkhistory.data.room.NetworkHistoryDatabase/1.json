@@ -1,0 +1,311 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "6001ce3879954dad137d2820bde5be5d",
+    "entities": [
+      {
+        "tableName": "network_history",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `recorded_at_epoch_millis` INTEGER NOT NULL, `geo_id` INTEGER, `interface_id` INTEGER, `local_ip` TEXT, `dns_servers` TEXT NOT NULL, `type` INTEGER, `properties` INTEGER NOT NULL, `wan_ip` TEXT, `isp_id` INTEGER, FOREIGN KEY(`geo_id`) REFERENCES `network_geo_location`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`isp_id`) REFERENCES `network_isp`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`interface_id`) REFERENCES `network_interface`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordedAtEpochMillis",
+            "columnName": "recorded_at_epoch_millis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "geoId",
+            "columnName": "geo_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "interfaceId",
+            "columnName": "interface_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "localIp",
+            "columnName": "local_ip",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dnsServers",
+            "columnName": "dns_servers",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "properties",
+            "columnName": "properties",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wanIp",
+            "columnName": "wan_ip",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ispId",
+            "columnName": "isp_id",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_network_history_recorded_at_epoch_millis",
+            "unique": false,
+            "columnNames": [
+              "recorded_at_epoch_millis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_network_history_recorded_at_epoch_millis` ON `${TABLE_NAME}` (`recorded_at_epoch_millis`)"
+          },
+          {
+            "name": "index_network_history_geo_id",
+            "unique": false,
+            "columnNames": [
+              "geo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_network_history_geo_id` ON `${TABLE_NAME}` (`geo_id`)"
+          },
+          {
+            "name": "index_network_history_isp_id",
+            "unique": false,
+            "columnNames": [
+              "isp_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_network_history_isp_id` ON `${TABLE_NAME}` (`isp_id`)"
+          },
+          {
+            "name": "index_network_history_interface_id",
+            "unique": false,
+            "columnNames": [
+              "interface_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_network_history_interface_id` ON `${TABLE_NAME}` (`interface_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "network_geo_location",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "geo_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "network_isp",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "isp_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "network_interface",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "interface_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "network_geo_location",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `country_name` TEXT NOT NULL, `country_iso` TEXT NOT NULL, `region_name` TEXT NOT NULL, `region_code` TEXT NOT NULL, `zip_code` TEXT NOT NULL, `city_name` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countryName",
+            "columnName": "country_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countryIso",
+            "columnName": "country_iso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "regionName",
+            "columnName": "region_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "regionCode",
+            "columnName": "region_code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zipCode",
+            "columnName": "zip_code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cityName",
+            "columnName": "city_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_network_geo_location_country_name_country_iso_region_name_region_code_zip_code_city_name_latitude_longitude",
+            "unique": true,
+            "columnNames": [
+              "country_name",
+              "country_iso",
+              "region_name",
+              "region_code",
+              "zip_code",
+              "city_name",
+              "latitude",
+              "longitude"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_network_geo_location_country_name_country_iso_region_name_region_code_zip_code_city_name_latitude_longitude` ON `${TABLE_NAME}` (`country_name`, `country_iso`, `region_name`, `region_code`, `zip_code`, `city_name`, `latitude`, `longitude`)"
+          }
+        ]
+      },
+      {
+        "tableName": "network_isp",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `asn` TEXT, `organization` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "asn",
+            "columnName": "asn",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "organization",
+            "columnName": "organization",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_network_isp_asn_organization",
+            "unique": true,
+            "columnNames": [
+              "asn",
+              "organization"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_network_isp_asn_organization` ON `${TABLE_NAME}` (`asn`, `organization`)"
+          }
+        ]
+      },
+      {
+        "tableName": "network_interface",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_network_interface_name",
+            "unique": true,
+            "columnNames": [
+              "name"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_network_interface_name` ON `${TABLE_NAME}` (`name`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6001ce3879954dad137d2820bde5be5d')"
+    ]
+  }
+}

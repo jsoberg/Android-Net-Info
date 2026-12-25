@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.dependency.analysis)
 
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.kotlin.serialization) apply false

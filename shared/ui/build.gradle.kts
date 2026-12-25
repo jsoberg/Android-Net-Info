@@ -14,5 +14,5 @@ dependencies {
     implementation(libs.kotlin.stdlib)
 
     implementation(libs.bundles.compose.core)
-    implementation(libs.androidX.lifecycle.composeRuntime)
+    implementation(libs.androidX.lifecycle.runtime.compose)
 }

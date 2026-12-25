@@ -10,14 +10,14 @@ data class NetworkInterface(
     /** Describes this interface's network type. */
     val type: Type,
     /** Properties that this interface has. */
-    val properties: List<Properties>,
+    val properties: Set<Properties>,
 ) {
 
     val isConnectedToVpn: Boolean
-        get() = properties.contains(Properties.VPN)
+        get() = Properties.VPN in properties
 
     val canConnectToInternet: Boolean
-        get() = properties.contains(Properties.Internet)
+        get() = Properties.Internet in properties
 
     enum class Properties {
         /** Indicates that this network interface is connected through a VPN (Virtual Private Network). */

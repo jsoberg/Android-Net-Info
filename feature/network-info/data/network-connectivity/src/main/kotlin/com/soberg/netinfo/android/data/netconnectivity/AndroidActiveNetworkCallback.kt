@@ -71,15 +71,15 @@ internal class AndroidActiveNetworkCallback(
                 ipAddress = interfaceName?.let(findLocalIpAddress::invoke),
                 dnsServers = dnsServers,
                 type = type,
-                properties = capabilities?.let(::buildPropertiesList) ?: emptyList()
+                properties = capabilities?.let(::buildPropertiesSet) ?: emptySet()
             )
             trySend(NetworkConnectionRepository.State.Connected(netInterface))
         }
     }
 
-    private fun buildPropertiesList(
+    private fun buildPropertiesSet(
         capabilities: NetworkCapabilities
-    ) = buildList {
+    ) = buildSet {
         if (capabilities.hasCapability(NET_CAPABILITY_INTERNET) &&
             capabilities.hasCapability(NET_CAPABILITY_VALIDATED)
         ) {

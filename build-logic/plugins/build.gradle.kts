@@ -3,9 +3,9 @@ plugins {
 }
 
 dependencies {
-    implementation(libs.android.gradlePlugin)
-    implementation(libs.composeCompiler.gradlePlugin)
-    implementation(libs.kotlin.gradlePlugin)
+    implementation(libs.android.gradle.plugin)
+    implementation(libs.compose.compiler.gradle.plugin)
+    implementation(libs.kotlin.gradle.plugin)
 }
 
 gradlePlugin {

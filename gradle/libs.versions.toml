@@ -2,6 +2,8 @@
 androidGradlePlugin = "9.5.3"
 androidxActivity = "1.13.1"
 androidxLifecycle = "2.11.1"
+androidxPaging = "3.5.3"
+androidxRoom = "2.8.5"
 androidxCoreTest = "1.7.0"
 androidxTestJunit = "1.3.0"
 androidxTestRunner = "1.7.0"
@@ -32,12 +34,18 @@ turbine = "1.2.1"
 [libraries]
 
 # AndroidX
-androidX-activityCompose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
-androidX-navigationCompose = { module = "androidx.navigation:navigation-compose", version.ref = "composeNavigation" }
+androidX-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
+androidX-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "composeNavigation" }
 androidX-lifecycle-common = { module = "androidx.lifecycle:lifecycle-common", version.ref = "androidxLifecycle" }
-androidX-lifecycle-composeRuntime = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
-androidX-lifecycle-composeViewModelUtilities = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidxLifecycle" }
-androidX-lifecycle-viewModel = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "androidxLifecycle" }
+androidX-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
+androidX-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidxLifecycle" }
+androidX-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "androidxLifecycle" }
+androidX-paging-common = { module = "androidx.paging:paging-common", version.ref = "androidxPaging" }
+androidX-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "androidxPaging" }
+androidX-room-runtime = { module = "androidx.room:room-runtime", version.ref = "androidxRoom" }
+androidX-room-ktx = { module = "androidx.room:room-ktx", version.ref = "androidxRoom" }
+androidX-room-paging = { module = "androidx.room:room-paging", version.ref = "androidxRoom" }
+androidX-room-compiler = { module = "androidx.room:room-compiler", version.ref = "androidxRoom" }
 
 # Compose
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -51,14 +59,14 @@ compose-ui = { group = "androidx.compose.ui", name = "ui" }
 dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
 
 # Google
-google-accompanist-systemUiController = { module = "com.google.accompanist:accompanist-systemuicontroller", version.ref = "googleAccompanist" }
+google-accompanist-system-ui-controller = { module = "com.google.accompanist:accompanist-systemuicontroller", version.ref = "googleAccompanist" }
 google-material = { module = "com.google.android.material:material", version.ref = "googleMaterial" }
 
 # Hilt
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "dagger" }
 hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "dagger" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "dagger" }
-hilt-navigationCompose = { module = "androidx.hilt:hilt-navigation-compose", version = "1.4.0" }
+hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version = "1.4.0" }
 
 # JavaX
 javax-inject = { module = "javax.inject:javax.inject", version = "1" }
@@ -67,11 +75,11 @@ javax-inject = { module = "javax.inject:javax.inject", version = "1" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlin" }
 kotlin-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinCoroutines" }
 kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlinMetadata" }
-kotlin-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinSerialization" }
+kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinSerialization" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 
 # Ktor
-ktor-client-contentNegotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-json = { module = "io.ktor:ktor-client-json", version.ref = "ktor" }
 ktor-client-logging = { module = "io.ktor:ktor-client-logging-jvm", version.ref = "ktor" }
@@ -86,7 +94,7 @@ orbit-viewmodel = { module = "org.orbit-mvi:orbit-viewmodel", version.ref = "orb
 orbit-test = { module = "org.orbit-mvi:orbit-test", version.ref = "orbit" }
 
 # Test
-test-androidx-coreKtx = { module = "androidx.test:core-ktx", version.ref = "androidxCoreTest" }
+test-androidx-core-ktx = { module = "androidx.test:core-ktx", version.ref = "androidxCoreTest" }
 test-androidx-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestJunit" }
 test-androidx-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 test-androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidxTestUiautomator" }
@@ -100,30 +108,31 @@ test-robolectric = { module = "org.robolectric:robolectric", version.ref = "robo
 test-turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 # Test - JUnit
-test-junitJupiter-bom = { group = "org.junit", name = "junit-bom", version.ref = "junitJupiterBom" }
-test-junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }
-test-junitJupiter-launcher = { module = "org.junit.platform:junit-platform-launcher" }
-test-junitVintageEngine = { module = "org.junit.vintage:junit-vintage-engine" }
+test-junit-jupiter-bom = { group = "org.junit", name = "junit-bom", version.ref = "junitJupiterBom" }
+test-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+test-junit-jupiter-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+test-junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine" }
 
 test-compose-junit = { module = "androidx.compose.ui:ui-test-junit4" }
 test-junit4 = { module = "junit:junit", version.ref = "junit4" }
 
 # Plugins
-android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
-composeCompiler-gradlePlugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
+compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
 hilt-agp = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "dagger" }
-kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 
 [bundles]
 compose-core = ["compose-ui", "compose-material3", "compose-ui-tooling"]
-ktor-client = ["ktor-client-contentNegotiation", "ktor-client-core", "ktor-client-json", "ktor-client-logging", "ktor-client-okhttp", "ktor-client-serialization"]
+ktor-client = ["ktor-client-content-negotiation", "ktor-client-core", "ktor-client-json", "ktor-client-logging", "ktor-client-okhttp", "ktor-client-serialization"]
+room = ["androidX-room-runtime", "androidX-room-ktx", "androidX-room-paging"]
 unitTest = ["test-mockk", "test-assertk"]
-robolectricTest = ["test-androidx-coreKtx", "test-junit4", "test-junitVintageEngine", "test-mockk", "test-robolectric", "test-assertk"]
+robolectricTest = ["test-androidx-core-ktx", "test-junit4", "test-junit-vintage-engine", "test-mockk", "test-robolectric", "test-assertk"]
 
 [plugins]
 # External Plugins
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-dependencyAnalysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysis" }
+dependency-analysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysis" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "dagger" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

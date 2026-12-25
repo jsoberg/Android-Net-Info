@@ -8,5 +8,5 @@ android {
 
 dependencies {
     implementation(libs.kotlin.stdlib)
-    implementation(libs.androidX.lifecycle.viewModel)
+    implementation(libs.androidX.lifecycle.viewmodel.ktx)
 }

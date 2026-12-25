@@ -12,5 +12,5 @@ dependencies {
 
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.tooling)
-    implementation(libs.androidX.lifecycle.composeRuntime)
+    implementation(libs.androidX.lifecycle.runtime.compose)
 }

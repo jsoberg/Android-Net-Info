@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import org.orbitmvi.orbit.test.testWithExternalState
-import com.soberg.netinfo.feature.resources.strings.R as StringsR
+import com.soberg.netinfo.shared.resources.strings.R as StringsR
 
 internal class NetworkInfoViewModelTest {
 

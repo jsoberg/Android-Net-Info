@@ -11,7 +11,7 @@ dependencies {
 
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlin.coroutines)
-    implementation(libs.kotlin.serializationJson)
+    implementation(libs.kotlin.serialization.json)
     implementation(libs.javax.inject)
     implementation(libs.bundles.ktor.client)
 

@@ -30,8 +30,8 @@ dependencies {
 
     implementation(libs.google.material)
 
-    implementation(libs.androidX.activityCompose)
-    implementation(libs.androidX.navigationCompose)
+    implementation(libs.androidX.activity.compose)
+    implementation(libs.androidX.navigation.compose)
     implementation(libs.compose.runtime)
     implementation(libs.bundles.compose.core)
 
@@ -40,5 +40,5 @@ dependencies {
     ksp(libs.kotlin.metadata.jvm)
     implementation(libs.dagger)
     implementation(libs.hilt.android)
-    implementation(libs.hilt.navigationCompose)
+    implementation(libs.hilt.navigation.compose)
 }
